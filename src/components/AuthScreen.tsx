@@ -55,9 +55,9 @@ export function AuthScreen() {
     <ScrollView contentContainerStyle={{ paddingBottom: 36 }} showsVerticalScrollIndicator={false}>
       <View style={hero}>
         <View style={{ flex: 1 }}>
-          <View style={eyebrow}><ShieldCheck size={14} color={C.primary} /><Text style={{ color: C.primary, fontWeight: '800', fontSize: 11 }}>INFORMATION DE SANTÉ FIABLE</Text></View>
-          <Text style={heroTitle}>Des informations fiables, pour prendre soin de vous.</Text>
-          <Text style={heroSubtitle}>Recherchez un médicament, analysez une boîte et préparez vos questions pour votre prochain rendez-vous.</Text>
+          <View style={eyebrow}><ShieldCheck size={14} color={C.primary} /><Text style={{ color: C.primary, fontWeight: '800', fontSize: 11 }}>REPÈRES SUR LES MÉDICAMENTS</Text></View>
+          <Text style={heroTitle}>Comprendre les médicaments, avec plus de clarté.</Text>
+          <Text style={heroSubtitle}>Recherchez une fiche, lisez les informations visibles d’une boîte et préparez vos questions pour un professionnel de santé.</Text>
           <TouchableOpacity onPress={() => openAuth('register')} style={heroButton}>
             <Text style={{ color: C.white, fontWeight: '800', fontSize: 14 }}>Créer mon espace</Text>
             <ArrowRight size={18} color={C.white} />
@@ -65,7 +65,7 @@ export function AuthScreen() {
         </View>
         <View style={heroVisual}>
           <View style={visualRing}><View style={visualCenter}><HeartPulse size={46} color={C.primary} strokeWidth={1.8} /></View></View>
-          <View style={floatingBadge}><View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Check size={18} color={C.primary} /></View><View><Text style={{ color: C.ink, fontWeight: '800', fontSize: 12 }}>Conseil sécurisé</Text><Text style={{ color: C.muted, fontSize: 10, marginTop: 2 }}>Toujours vérifié</Text></View></View>
+          <View style={floatingBadge}><View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Check size={18} color={C.primary} /></View><View><Text style={{ color: C.ink, fontWeight: '800', fontSize: 12 }}>Repères de lecture</Text><Text style={{ color: C.muted, fontSize: 10, marginTop: 2 }}>À confirmer avec un pro</Text></View></View>
         </View>
       </View>
 
@@ -93,7 +93,7 @@ export function AuthScreen() {
         </TouchableOpacity>
 
         <View style={trustPanel}>
-          <View style={trustItem}><Text style={trustNumber}>24 h/24</Text><Text style={trustLabel}>Assistant disponible</Text></View>
+          <View style={trustItem}><Text style={trustNumber}>Démo</Text><Text style={trustLabel}>Données locales</Text></View>
           <View style={trustDivider} />
           <View style={trustItem}><Text style={trustNumber}>3 profils</Text><Text style={trustLabel}>Usager · pro · admin</Text></View>
         </View>

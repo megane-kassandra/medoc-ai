@@ -112,7 +112,15 @@ export function AppProvider({ children }: React.PropsWithChildren) {
 
   const value: AppState = ({
     profile, session, accounts, register, login, logout, approveProfessional,
-    setProfile: (v) => { if (session?.profile === v) { setProfileState(v); persist('profile', v); } },
+    setProfile: (v) => {
+      const account = accounts.find((item) => item.profile === v && item.approved && !item.suspended && !suspended.includes(item.name));
+      if (!account) return;
+      const nextSession: Session = { id: account.id, name: account.name, email: account.email, profile: account.profile };
+      setSession(nextSession);
+      setProfileState(account.profile);
+      persist('session', nextSession);
+      persist('profile', account.profile);
+    },
     pendingProfessionals: accounts.filter((account) => account.profile === 'Professionnel de santé' && !account.approved),
     medicines,
     addMedicine: (m) => setMedicines((current) => { const next = [m, ...current]; persist('medicines', next); return next; }),
