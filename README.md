@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# MedocAI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application mobile de démonstration Expo pour explorer des informations générales sur des médicaments sans ordonnance. L’interface est en français, pensée mobile et fonctionne avec un catalogue local; une clé Gemini active les réponses IA et l’analyse descriptive d’une photo.
 
-## Get started
+> **Information santé :** MedocAI ne pose aucun diagnostic, ne prescrit pas et ne remplace pas un médecin ou un pharmacien. Les fiches et réponses de démonstration ne sont pas une notice médicale. Respectez la notice du produit et demandez conseil à un professionnel de santé. Une photo ne permet pas d’authentifier un médicament.
 
-1. Install dependencies
+## Prérequis et démarrage
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+- Node.js 22.13 ou ultérieur (le projet actuel utilise Expo SDK 58).
+- npm et Expo Go récent ou un simulateur / appareil avec un development build pour les modules natifs.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scannez le QR code avec Expo Go. Pour un lancement ciblé, utilisez `npx expo start --android` ou `npx expo start --ios`.
 
-### Other setup steps
+## Clé Gemini (facultative)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Copiez `.env.example` vers `.env`, puis renseignez la valeur de `EXPO_PUBLIC_GEMINI_API_KEY`. Expo charge automatiquement les variables préfixées `EXPO_PUBLIC_`; redémarrez le serveur après une modification du fichier `.env`. La même clé peut être collée via l’icône clé dans l’en-tête. Sans clé, le catalogue, les profils et le stockage local restent utilisables en mode démo.
 
-## Learn more
+L’intégration utilise `@google/genai` avec l’API Gemini `v1beta`. Dans les réglages de l’icône clé, touchez **Afficher les modèles disponibles** pour charger les modèles retournés par votre clé et ne garder que ceux qui prennent en charge `generateContent`, puis choisissez celui à utiliser pour le chat et le scan. Le modèle initial est `gemini-3.8-flash`; vous pouvez aussi définir `EXPO_PUBLIC_GEMINI_MODEL`. **Toute variable `EXPO_PUBLIC_` et toute clé saisie dans l’app sont accessibles dans le bundle ou sur l’appareil.** Utilisez uniquement une clé de test limitée, surveillez son usage et ne distribuez pas ainsi une clé de production. Une app publique devrait passer par un serveur qui protège la clé et applique des limites d’usage.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Parcours de démonstration
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Le sélecteur de profil sous le logo permet de basculer entre :
 
-## Join the community
+- **Usager** : catalogue, recherche, trousse locale, scan caméra/galerie, assistant Gemini et signalement simulé.
+- **Professionnel de santé** : ajout local de fiches, patients fictifs et évaluation simulée d’une réponse IA.
+- **Administrateur** : statistiques fictives, validation de comptes, suspension/réactivation d’usagers et aperçu des abonnements.
 
-Join our community of developers creating universal apps.
+Les données catalogue, trousse, clé, profil et actions de démonstration sont conservées dans AsyncStorage sur l’appareil. Les validations et signalements n’envoient aucune notification et ne contactent aucun service métier.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Stack et structure
+
+- Expo SDK 58, React Native, TypeScript et Expo Router (`src/app/`).
+- NativeWind / Tailwind CSS, Lucide React Native et polices Plus Jakarta Sans, Inter et JetBrains Mono.
+- AsyncStorage pour les données locales; Expo ImagePicker pour caméra et galerie; `@google/genai` est disponible et les requêtes Gemini transitent par `src/services/gemini.ts`.
+
+```text
+src/
+  app/                 Routes Expo Router
+  components/          Interface et composants
+  context/             État de l’application et persistance locale
+  data/                Catalogue et profils fictifs
+  services/gemini.ts   Appel Gemini et consignes de sécurité
+```
+
+## Commandes utiles
+
+```bash
+npx expo lint
+npx tsc --noEmit
+npx expo-doctor
+```
+
+Les scans caméra/galerie nécessitent les autorisations correspondantes. Après modification de dépendances natives, utilisez un development build si Expo Go ne fournit pas le module requis.

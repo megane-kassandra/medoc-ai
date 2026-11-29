@@ -1,12 +1,13 @@
 {
   "expo": {
-    "name": "medoc-ai",
+    "name": "MedocAI",
     "slug": "medoc-ai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "medocai",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8FAFC",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -26,9 +27,17 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "MedocAI utilise votre galerie pour décrire les informations visibles sur une boîte.",
+          "cameraPermission": "MedocAI utilise la caméra pour décrire les informations visibles sur une boîte.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F8FAFC",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
