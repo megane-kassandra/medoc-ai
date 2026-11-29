@@ -43,9 +43,21 @@ export function AppScreen() {
           return [...current, { role: 'assistant', text: fragment }];
         });
       });
-      if (!streamed) setMessages((current) => [...current, { role: 'assistant', text: answer }]);
+      setMessages((current) => {
+        if (!streamed) return [...current, { role: 'assistant', text: answer }];
+        const last = current[current.length - 1];
+        if (last?.role === 'assistant') return [...current.slice(0, -1), { role: 'assistant', text: answer }];
+        return [...current, { role: 'assistant', text: answer }];
+      });
     }
-    catch (error) { setMessages((current) => [...current, { role: 'assistant', text: error instanceof Error ? error.message : 'Une erreur est survenue.' }]); }
+    catch (error) {
+      const errorText = error instanceof Error ? error.message : 'Une erreur est survenue.';
+      setMessages((current) => {
+        const last = current[current.length - 1];
+        if (streamed && last?.role === 'assistant') return [...current.slice(0, -1), { role: 'assistant', text: errorText }];
+        return [...current, { role: 'assistant', text: errorText }];
+      });
+    }
     finally { setBusy(false); }
   };
   const loadModels = async () => {

@@ -1,4 +1,4 @@
-import { GoogleGenAI, ThinkingLevel, type Model, type Part } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, type Content, type Model, type Part } from '@google/genai';
 
 const SYSTEM_PROMPT = 'Tu es MedocAI, assistant d’information pédagogique sur les médicaments sans ordonnance. Réponds en français, avec prudence et uniquement sur des informations générales vérifiables. Ne pose jamais de diagnostic, ne prescris pas et ne remplace jamais médecin ou pharmacien. Encourage systématiquement l’utilisateur à consulter un médecin ou un pharmacien pour tout doute, symptôme grave, grossesse, enfant, interaction ou maladie chronique. En cas d’urgence, conseille les services d’urgence locaux. Ne déduis pas une authenticité, une origine ou une sécurité depuis une image. Pour toute analyse visuelle, décris seulement des éléments visibles et précise que l’image ne permet pas de confirmer l’authenticité. Ne prétends pas avoir accès à une notice ou base fiable si elle n’est pas fournie.';
 export type AvailableGeminiModel = { id: string; name: string; description?: string };
@@ -44,23 +44,37 @@ export async function askGemini(
   if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.base64 } });
   try {
     const ai = new GoogleGenAI({ apiKey: key, apiVersion: 'v1beta' });
-    const response = await ai.models.generateContentStream({
-      model,
-      contents: [{ role: 'user', parts }],
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        temperature: 0.25,
-        maxOutputTokens: 400,
-        ...(/^gemini-[34](?:\.|-)/.test(model) ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
-      },
-    });
+    const contents: Content[] = [{ role: 'user', parts }];
     let text = '';
-    for await (const chunk of response) {
-      const fragment = chunk.text;
-      if (fragment) {
-        text += fragment;
-        onText?.(fragment);
+    const maxContinuationAttempts = 5;
+    for (let attempt = 0; attempt <= maxContinuationAttempts; attempt += 1) {
+      const response = await ai.models.generateContentStream({
+        model,
+        contents,
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          temperature: 0.25,
+          maxOutputTokens: 1000,
+          ...(/^gemini-[34](?:\.|-)/.test(model) ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
+        },
+      });
+      let continuation = '';
+      let finishReason: string | undefined;
+      for await (const chunk of response) {
+        const fragment = chunk.text;
+        finishReason = chunk.candidates?.[0]?.finishReason ?? finishReason;
+        if (fragment) {
+          continuation += fragment;
+          text += fragment;
+          onText?.(fragment);
+        }
       }
+      if (finishReason !== 'MAX_TOKENS') break;
+      if (attempt === maxContinuationAttempts) {
+        throw new Error('Gemini n’a pas terminé sa réponse après plusieurs continuations. Relancez avec une question plus ciblée.');
+      }
+      if (continuation) contents.push({ role: 'model', parts: [{ text: continuation }] });
+      contents.push({ role: 'user', parts: [{ text: 'Continue la réponse précédente exactement à partir de son dernier mot, sans répéter ce qui est déjà écrit. Termine toutes les phrases et toutes les consignes importantes.' }] });
     }
     return text || 'Je ne peux pas répondre pour le moment. Demandez conseil à un professionnel de santé.';
   } catch (error) {
