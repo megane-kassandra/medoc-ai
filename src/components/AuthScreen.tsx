@@ -1,6 +1,6 @@
 import { ArrowRight, Camera, Check, Clock3, HeartPulse, LockKeyhole, Mail, MapPin, Search, ShieldCheck, Stethoscope, UserRound, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Profile, useApp } from '../context/AppContext';
 import { Brand } from './Brand';
 
@@ -106,8 +106,9 @@ export function AuthScreen() {
     </ScrollView>
 
     <Modal visible={authOpen} animationType="slide" transparent onRequestClose={() => setAuthOpen(false)}>
-      <View style={modalBackdrop}>
-        <View style={authSheet}>
+      <KeyboardAvoidingView style={modalKeyboard} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <View style={modalBackdrop}>
+          <View style={authSheet}>
           <View style={sheetHandle} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
             <View><Text style={{ color: C.ink, fontWeight: '800', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20 }}>{mode === 'login' ? 'Bienvenue' : 'Créer un compte'}</Text><Text style={{ color: C.muted, fontSize: 12, marginTop: 3 }}>{mode === 'login' ? 'Accédez à votre espace MedocAI.' : 'Commencez simplement avec MedocAI.'}</Text></View>
@@ -118,7 +119,7 @@ export function AuthScreen() {
             {(['login', 'register'] as const).map((item) => <TouchableOpacity key={item} onPress={() => { setMode(item); setMessage(''); }} style={[modeTab, mode === item && modeTabActive]}><Text style={{ color: mode === item ? C.primary : C.muted, fontWeight: '800', fontSize: 13 }}>{item === 'login' ? 'Se connecter' : 'Créer un compte'}</Text></TouchableOpacity>)}
           </View>
 
-          <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <ScrollView style={authFormScroll} keyboardShouldPersistTaps="handled" keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
             {mode === 'register' ? <><View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>{(['Usager', 'Professionnel de santé'] as const).map((item) => <TouchableOpacity key={item} onPress={() => setRole(item)} style={[roleCard, role === item && roleCardActive]}>{item === 'Usager' ? <UserRound size={19} color={role === item ? C.primary : C.muted} /> : <Stethoscope size={19} color={role === item ? C.primary : C.muted} />}<Text style={{ color: role === item ? C.primary : C.muted, fontWeight: '800', fontSize: 11, textAlign: 'center' }}>{item}</Text></TouchableOpacity>)}</View><TextInput value={name} onChangeText={setName} placeholder="Nom complet" placeholderTextColor="#94A3B8" style={authInput} /></> : null}
             <View style={inputRow}><Mail size={17} color="#94A3B8" /><TextInput value={email} onChangeText={setEmail} placeholder="Adresse électronique" placeholderTextColor="#94A3B8" autoCapitalize="none" keyboardType="email-address" style={inputFlex} /></View>
             <View style={[inputRow, { marginTop: 10 }]}><LockKeyhole size={17} color="#94A3B8" /><TextInput value={password} onChangeText={setPassword} placeholder="Mot de passe" placeholderTextColor="#94A3B8" secureTextEntry style={inputFlex} /></View>
@@ -127,8 +128,9 @@ export function AuthScreen() {
             <TouchableOpacity onPress={submit} style={submitButton}><Check size={18} color="white" /><Text style={{ color: C.white, fontWeight: '800', fontSize: 14 }}>{mode === 'login' ? 'Se connecter' : 'Créer mon compte'}</Text></TouchableOpacity>
             {mode === 'login' ? <Text style={{ color: C.muted, textAlign: 'center', fontSize: 11, marginTop: 12 }}>Démo admin : admin@medoc.ai · admin123</Text> : null}
           </ScrollView>
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   </View>;
 }
@@ -157,7 +159,9 @@ const trustLabel = { color: '#CDE3F0', fontSize: 10, marginTop: 5 };
 const trustDivider = { width: 1, height: 42, backgroundColor: '#35516B', marginHorizontal: 10 };
 const helpBanner = { marginTop: 12, borderRadius: 18, backgroundColor: '#EAF8F5', padding: 14, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12 };
 const modalBackdrop = { flex: 1, backgroundColor: '#0F172A88', justifyContent: 'flex-end' as const };
-const authSheet = { maxHeight: '88%', backgroundColor: C.white, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 20, paddingTop: 9, paddingBottom: Platform.OS === 'ios' ? 28 : 18 };
+const modalKeyboard = { flex: 1 };
+const authSheet = { maxHeight: '92%', flexShrink: 1, backgroundColor: C.white, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 20, paddingTop: 9, paddingBottom: Platform.OS === 'ios' ? 20 : 12 };
+const authFormScroll = { flexShrink: 1, minHeight: 0 };
 const sheetHandle = { width: 42, height: 5, borderRadius: 3, backgroundColor: C.line, alignSelf: 'center' as const, marginBottom: 14 };
 const closeButton = { width: 38, height: 38, borderRadius: 19, backgroundColor: '#F1F5F9', alignItems: 'center' as const, justifyContent: 'center' as const };
 const modeTabs = { flexDirection: 'row' as const, backgroundColor: '#F1F5F9', borderRadius: 14, padding: 4, marginBottom: 12 };
