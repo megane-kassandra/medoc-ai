@@ -111,7 +111,7 @@ export function AuthScreen() {
           <View style={authSheet}>
           <View style={sheetHandle} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <View><Text style={{ color: C.ink, fontWeight: '800', fontFamily: 'PlusJakartaSans_800ExtraBold', fontSize: 20 }}>{mode === 'login' ? 'Bienvenue' : 'Créer un compte'}</Text><Text style={{ color: C.muted, fontSize: 12, marginTop: 3 }}>{mode === 'login' ? 'Accédez à votre espace MedocAI.' : 'Commencez simplement avec MedocAI.'}</Text></View>
+            <View><Text style={{ color: C.ink, fontWeight: '800', fontSize: 20 }}>{mode === 'login' ? 'Bienvenue' : 'Créer un compte'}</Text><Text style={{ color: C.muted, fontSize: 12, marginTop: 3 }}>{mode === 'login' ? 'Accédez à votre espace MedocAI.' : 'Commencez simplement avec MedocAI.'}</Text></View>
             <TouchableOpacity onPress={() => setAuthOpen(false)} style={closeButton}><X size={19} color={C.muted} /></TouchableOpacity>
           </View>
 
@@ -139,7 +139,7 @@ const landingHeader = { height: 68, paddingHorizontal: 20, flexDirection: 'row' 
 const headerButton = { height: 40, paddingHorizontal: 14, borderRadius: 12, backgroundColor: C.mint, alignItems: 'center' as const, justifyContent: 'center' as const };
 const hero = { backgroundColor: '#EAF8F5', paddingHorizontal: 20, paddingTop: 32, paddingBottom: 22, overflow: 'hidden' as const };
 const eyebrow = { alignSelf: 'flex-start' as const, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 7, backgroundColor: C.white, borderRadius: 20, paddingHorizontal: 11, height: 30, borderWidth: 1, borderColor: '#CDEBE5' };
-const heroTitle = { marginTop: 14, maxWidth: 420, color: C.ink, fontSize: 32, lineHeight: 39, letterSpacing: -1.2, fontFamily: 'PlusJakartaSans_800ExtraBold' };
+const heroTitle = { marginTop: 14, maxWidth: 420, color: C.ink, fontSize: 32, lineHeight: 39, letterSpacing: -1.2 };
 const heroSubtitle = { marginTop: 12, maxWidth: 430, color: C.muted, fontSize: 14, lineHeight: 22 };
 const heroButton = { marginTop: 18, height: 50, alignSelf: 'flex-start' as const, borderRadius: 14, backgroundColor: C.primary, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, paddingHorizontal: 18 };
 const heroVisual = { height: 174, alignItems: 'center' as const, justifyContent: 'center' as const, marginTop: 18 };
@@ -147,10 +147,10 @@ const visualRing = { width: 150, height: 150, borderRadius: 75, backgroundColor:
 const visualCenter = { width: 82, height: 82, borderRadius: 41, backgroundColor: C.white, alignItems: 'center' as const, justifyContent: 'center' as const, shadowColor: C.ink, shadowOpacity: 0.08, shadowRadius: 12, elevation: 3 };
 const floatingBadge = { position: 'absolute' as const, right: 2, bottom: 12, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 8, borderRadius: 16, backgroundColor: C.white, padding: 9, shadowColor: C.ink, shadowOpacity: 0.1, shadowRadius: 12, elevation: 4 };
 const sectionKicker = { color: C.primary, fontSize: 10, fontWeight: '800' as const, letterSpacing: 1.2, marginBottom: 4 };
-const sectionTitle = { color: C.ink, fontSize: 20, lineHeight: 26, fontFamily: 'PlusJakartaSans_800ExtraBold' };
+const sectionTitle = { color: C.ink, fontSize: 20, lineHeight: 26 };
 const serviceCard = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 12, minHeight: 92, backgroundColor: C.white, borderRadius: 18, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10 };
 const serviceIcon = { width: 48, height: 48, borderRadius: 16, alignItems: 'center' as const, justifyContent: 'center' as const };
-const cardTitle = { color: C.ink, fontSize: 14, fontFamily: 'PlusJakartaSans_700Bold' };
+const cardTitle = { color: C.ink, fontSize: 14 };
 const cardText = { color: C.muted, fontSize: 12, lineHeight: 18, marginTop: 4, paddingRight: 4 };
 const trustPanel = { marginTop: 8, minHeight: 92, borderRadius: 18, backgroundColor: '#102A43', flexDirection: 'row' as const, alignItems: 'center' as const, paddingHorizontal: 18 };
 const trustItem = { flex: 1, alignItems: 'center' as const };
